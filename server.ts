@@ -13,6 +13,10 @@ const PORT = Number(process.env.PORT) || 3000;
 async function startServer() {
   const app = createApiApp();
 
+  app.use('/.well-known', (_req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));

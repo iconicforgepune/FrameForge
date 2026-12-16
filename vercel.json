@@ -10,7 +10,7 @@
       "destination": "/api/mcp"
     },
     {
-      "source": "/((?!api/|assets/|favicon).*)",
+      "source": "/((?!api/|assets/|\\.well-known/|favicon).*)",
       "destination": "/index.html"
     }
   ]
