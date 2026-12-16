@@ -1118,6 +1118,20 @@ export async function handleMcpHttpRequest(
     return;
   }
 
+  if (req.method === 'GET') {
+    res.statusCode = 405;
+    res.setHeader('Allow', 'POST, OPTIONS');
+    res.setHeader('Content-Type', 'application/json');
+    res.end(
+      JSON.stringify({
+        jsonrpc: '2.0',
+        error: { code: -32000, message: 'Method Not Allowed. Use POST for stateless Streamable HTTP MCP requests.' },
+        id: null,
+      }),
+    );
+    return;
+  }
+
   const server = createFrameForgeMcpServer();
   const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
