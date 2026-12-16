@@ -1,0 +1,6 @@
+{
+  "name": "FrameForge Studio",
+  "description": "Multi-frame animation and video export studio for social media creators and animators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
